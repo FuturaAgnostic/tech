@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Super Ciclo Tecnológico — Visual Interactivo</title>
+  <style>
+    :root{
+      --bg: #0b0f14;
+      --glass: rgba(255,255,255,.06);
+      --border: rgba(255,255,255,.10);
+      --text: #eef2ff;
+      --muted:#9fb3c8;
+      --accent1:#7dd3fc; /* azul */
+      --accent2:#a78bfa; /* violeta */
+      --accent3:#22c55e; /* verde */
+      --accent4:#f59e0b; /* ámbar */
+      --accent5:#ef4444; /* rojo */
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans"; color:var(--text);
+      background:
+        radial-gradient(800px 400px at 10% -10%, rgba(167,139,250,.25), transparent),
+        radial-gradient(900px 480px at 110% 10%, rgba(34,197,94,.15), transparent),
+        linear-gradient(180deg, #0b0f14, #0b0f14);
+      background-attachment: fixed;
+    }
+    header{position:sticky; top:0; z-index:50; backdrop-filter: blur(10px);
+      background:linear-gradient(180deg, rgba(11,15,20,.85), rgba(11,15,20,.35)); border-bottom:1px solid var(--border)}
+    .container{max-width:1200px; margin:0 auto; padding:24px}
+    .row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:12px; border:1px solid var(--border); background:var(--glass); cursor:pointer}
+    .pill{padding:6px 12px; border-radius:999px; background:var(--glass); border:1px solid var(--border); font-size:12px}
+    .card{background:var(--glass); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px}
+    .title{font-size:clamp(26px,4vw,48px); line-height:1.06; letter-spacing:-.02em; margin:12px 0 8px}
+    .sub{color:var(--muted)}
+    .grid{display:grid; gap:18px}
+    @media (min-width: 960px){ .grid.cols-2{grid-template-columns:1.2fr .8fr} .grid.cols-3{grid-template-columns: repeat(3,1fr)} }
+
+    /* tabla */
+    table{width:100%; border-collapse:separate; border-spacing:0 10px}
+    th,td{padding:10px 12px; text-align:left}
+    thead th{font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
+    tbody tr{background:var(--glass); border:1px solid var(--border)}
+    tbody tr td:first-child{border-top-left-radius:12px; border-bottom-left-radius:12px}
+    tbody tr td:last-child{border-top-right-radius:12px; border-bottom-right-radius:12px}
+
+    .legend span{display:inline-flex; align-items:center; gap:8px; margin-right:16px; font-size:13px; color:var(--muted)}
+    .dot{width:10px; height:10px; border-radius:50%}
+
+    .small{font-size:12px; color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center">
+      <div class="row">
+        <span class="pill">Tech Foresight</span>
+        <span class="pill">Visual Interactivo</span>
+      </div>
+      <div class="row">
+        <button class="btn" id="btnPNG"> Exportar PNG</button>
+        <button class="btn" id="btnPrint"> Descargar PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid cols-2">
+      <div>
+        <h1 class="title">Super Ciclo Tecnológico</h1>
+        <p class="sub">Marco que describe una <strong>expansión económica de décadas</strong> impulsada por la tecnología, seguida de una <strong>corrección/realineamiento</strong> que prepara la <strong>siguiente ola de innovaciones</strong>. El ciclo atraviesa cinco momentos claves: expansión, errores financieros, restricciones de recursos, contracción y nuevas innovaciones.</p>
+        <div class="row" style="margin-top:10px">
+          <span class="pill">Expansión</span>
+          <span class="pill">Errores financieros</span>
+          <span class="pill">Restricciones</span>
+          <span class="pill">Contracción</span>
+          <span class="pill">Próximas innovaciones</span>
+        </div>
+        <p class="small" style="margin-top:8px">Interpreta las contracciones como <em>transiciones</em> y no como finales del ciclo.</p>
+      </div>
+      <div class="card">
+        <canvas id="cycle" width="560" height="300" aria-label="Gráfico del super ciclo"></canvas>
+        <div class="legend" style="margin-top:8px">
+          <span><span class="dot" style="background:var(--accent1)"></span> Output económico</span>
+          <span><span class="dot" style="background:var(--accent5)"></span> Correcciones</span>
+          <span><span class="dot" style="background:var(--accent3)"></span> Nuevas innovaciones</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:22px">
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <div class="row"><strong>Explora el ciclo</strong></div>
+          <div class="row"><input id="slider" type="range" min="0" max="1000" value="80" style="width:420px"></div>
+        </div>
+        <canvas id="cycleBig" width="1120" height="420" aria-label="Gráfico interactivo con etiquetas"></canvas>
+      </div>
+    </section>
+
+    <section style="margin-top:22px">
+      <h2 style="margin:8px 0">Fases, objetivos e implicancias</h2>
+      <p class="sub">Guía para decisiones de inversión, regulación y estrategia empresarial.</p>
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>Fase</th>
+              <th>Objetivo</th>
+              <th>Implicancias</th>
+              <th>Preguntas clave</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Expansión</td>
+              <td>Escalar adopción tecnológica y productividad</td>
+              <td>Creación de nuevos mercados, empleo en crecimiento</td>
+              <td>¿Dónde están las curvas de costo decrecientes?</td>
+            </tr>
+            <tr>
+              <td>Errores financieros</td>
+              <td>Corregir sobreinversión y expectativas</td>
+              <td>Burbujas, asignación ineficiente de capital</td>
+              <td>¿Cómo gestionar riesgo de apalancamiento y liquidez?</td>
+            </tr>
+            <tr>
+              <td>Restricciones de recursos</td>
+              <td>Aliviar cuellos de botella físicos/energéticos/humanos</td>
+              <td>Inflación de insumos, tensiones geopolíticas/ambientales</td>
+              <td>¿Qué innovaciones desbloquean la restricción crítica?</td>
+            </tr>
+            <tr>
+              <td>Contracción</td>
+              <td>Realinear oferta, demanda y estructuras</td>
+              <td>Quiebras, consolidación, cambios regulatorios</td>
+              <td>¿Cómo preservar resiliencia y opciones estratégicas?</td>
+            </tr>
+            <tr>
+              <td>Próximas innovaciones</td>
+              <td>Sembrar la siguiente ola tecnológica</td>
+              <td>Emergen nuevos líderes, modelos y estándares</td>
+              <td>¿Qué apuestas contracíclicas debemos financiar?</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section style="margin:22px 0 36px">
+      <div class="grid cols-3">
+        <div class="card">
+          <h3 style="margin:4px 0">Señales tempranas</h3>
+          <ul class="small">
+            <li>Caída persistente de costos unitarios</li>
+            <li>Estándares abiertos e interoperabilidad</li>
+            <li>Desplazamiento de preferencias hacia soluciones más simples</li>
+            <li>Entrada de capital paciente y alianzas inusuales</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin:4px 0">Riesgos sistémicos</h3>
+          <ul class="small">
+            <li>Concentración de datos e infraestructura crítica</li>
+            <li>Cuellos de botella energéticos y de materiales</li>
+            <li>Lag regulatorio y asimetrías competitivas</li>
+            <li>Externalidades ambientales y sociales</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin:4px 0">Estrategias recomendadas</h3>
+          <ul class="small">
+            <li>Portafolios en barbell: eficiencia + opciones</li>
+            <li>Arquitecturas modulares y datos gobernables</li>
+            <li>Inversiones en resiliencia (energía, talento, cadena)</li>
+            <li>Roadmaps con escenarios y triggers de decisión</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('cycle');
+    const ctx = canvas.getContext('2d');
+    const canvasBig = document.getElementById('cycleBig');
+    const btx = canvasBig.getContext('2d');
+    const slider = document.getElementById('slider');
+
+    function cycleFn(t){
+      // Función suave con expansión, pico, corrección y rebote
+      // combinación de logístico + seno amortiguado
+      const growth = 1/(1+Math.exp(- (t-0.35)*10));
+      const wave = Math.sin((t-0.55)*Math.PI*1.2) * Math.exp(-2*Math.max(0,t-0.55));
+      const rebound = 0.15*Math.max(0, t-0.75) / 0.25; // rebote hacia nuevas innovaciones
+      return 0.15 + 0.75*growth + 0.10*wave + 0.10*rebound; // 0..1 aproximado
+    }
+
+    function drawSmall(){
+      const w=canvas.width, h=canvas.height; ctx.clearRect(0,0,w,h);
+      // ejes
+      ctx.strokeStyle='rgba(255,255,255,.25)'; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(40,h-30); ctx.lineTo(w-10,h-30); ctx.moveTo(40,h-30); ctx.lineTo(40,20); ctx.stroke();
+      // curva
+      ctx.beginPath();
+      for(let i=0;i<=w-80;i++){
+        const t=i/(w-80);
+        const y = (h-40) - cycleFn(t)*(h-60);
+        if(i===0) ctx.moveTo(40+i, y); else ctx.lineTo(40+i, y);
+      }
+      ctx.strokeStyle='var(--accent1)'; ctx.lineWidth=2; ctx.stroke();
+      // zonas
+      const zones=[
+        {t:0.18, label:'Expansión'},
+        {t:0.42, label:'Errores financieros'},
+        {t:0.58, label:'Restricciones'},
+        {t:0.68, label:'Contracción'},
+        {t:0.86, label:'Próximas innovaciones'}
+      ];
+      ctx.fillStyle='rgba(255,255,255,.85)'; ctx.font='12px system-ui';
+      zones.forEach(z=>{
+        const x=40+z.t*(w-80); const y=(h-40)-cycleFn(z.t)*(h-60)-8;
+        ctx.beginPath(); ctx.arc(x,(h-40)-cycleFn(z.t)*(h-60),3,0,Math.PI*2); ctx.fillStyle='white'; ctx.fill();
+        ctx.fillStyle='rgba(255,255,255,.9)'; ctx.fillText(z.label, x+6, y);
+      })
+    }
+
+    function drawBig(pointerT){
+      const w=canvasBig.width, h=canvasBig.height; btx.clearRect(0,0,w,h);
+      // fondo
+      btx.fillStyle='rgba(255,255,255,.03)'; btx.fillRect(0,0,w,h);
+      // ejes
+      btx.strokeStyle='rgba(255,255,255,.22)'; btx.lineWidth=1;
+      btx.beginPath(); btx.moveTo(50,h-40); btx.lineTo(w-20,h-40); btx.moveTo(50,h-40); btx.lineTo(50,20); btx.stroke();
+      btx.fillStyle='rgba(255,255,255,.75)'; btx.font='12px system-ui';
+      btx.fillText('Tiempo (años) →', w-140, h-16);
+      btx.save(); btx.translate(16, 80); btx.rotate(-Math.PI/2); btx.fillText('Output económico', 0, 0); btx.restore();
+
+      // curva principal
+      btx.beginPath();
+      for(let i=0;i<=w-90;i++){
+        const t=i/(w-90);
+        const y = (h-60) - cycleFn(t)*(h-100);
+        if(i===0) btx.moveTo(50+i, y); else btx.lineTo(50+i, y);
+      }
+      btx.strokeStyle=getVar('--accent1'); btx.lineWidth=2; btx.stroke();
+
+      // zonas sombreadas + etiquetas
+      const labels=[
+        {t:0.18, l:'Expansión', c:'--accent3', tip:'Productividad, nuevos mercados'},
+        {t:0.42, l:'Errores financieros', c:'--accent5', tip:'Sobreinversión, burbujas'},
+        {t:0.58, l:'Restricciones de recursos', c:'--accent4', tip:'Energía, materiales, talento'},
+        {t:0.68, l:'Contracción', c:'--accent5', tip:'Corrección y consolidación'},
+        {t:0.86, l:'Próximas innovaciones', c:'--accent3', tip:'Rebote, nuevos líderes'}
+      ];
+      labels.forEach(z=>{
+        const x=50+z.t*(w-90); const y=(h-60)-cycleFn(z.t)*(h-100);
+        // halo
+        btx.beginPath(); btx.arc(x,y,10,0,Math.PI*2);
+        btx.fillStyle = hexWithAlpha(getVar(z.c), .25); btx.fill();
+        // punto
+        btx.beginPath(); btx.arc(x,y,4,0,Math.PI*2);
+        btx.fillStyle = getVar(z.c); btx.fill();
+        // etiqueta
+        btx.fillStyle='white'; btx.font='12px system-ui';
+        btx.fillText(z.l, x+10, y-8);
+      })
+
+      // puntero/tooltip
+      const x=50+pointerT*(w-90); const y=(h-60)-cycleFn(pointerT)*(h-100);
+      btx.beginPath(); btx.arc(x,y,5,0,Math.PI*2); btx.fillStyle='white'; btx.fill();
+      drawTooltip(x,y, pointerT);
+    }
+
+    function drawTooltip(x,y,t){
+      const phase = t<0.30? 'Expansión': t<0.50? 'Errores financieros': t<0.63? 'Restricciones': t<0.78? 'Contracción': 'Próximas innovaciones';
+      const notes = {
+        'Expansión':'Adopción acelerada, caída de costos, nuevos mercados',
+        'Errores financieros':'Expectativas sobredimensionadas, burbujas sectoriales',
+        'Restricciones':'Cuellos de botella en energía/materiales/talento',
+        'Contracción':'Realineamiento, quiebras y consolidación',
+        'Próximas innovaciones':'Rebote con tecnologías más eficientes y sostenibles'
+      };
+      const w=280, h=70; const pad=10;
+      const bx = Math.min(Math.max(60, x+14), canvasBig.width-w-20);
+      const by = Math.min(Math.max(30, y- h - 14), canvasBig.height- h - 20);
+      btx.fillStyle='rgba(11,15,20,.9)'; btx.fillRect(bx,by,w,h);
+      btx.strokeStyle='rgba(255,255,255,.2)'; btx.strokeRect(bx,by,w,h);
+      btx.fillStyle='white'; btx.font='13px system-ui'; btx.fillText(phase, bx+pad, by+pad+12);
+      btx.fillStyle='var(--muted)'; btx.font='12px system-ui'; btx.fillText(notes[phase], bx+pad, by+pad+32);
+      // micro-métrica de intensidad
+      btx.fillStyle='rgba(255,255,255,.2)'; btx.fillRect(bx+pad, by+pad+44, w-2*pad, 10);
+      const intensity = Math.max(0, Math.min(1, cycleFn(t)));
+      btx.fillStyle=getVar('--accent1'); btx.fillRect(bx+pad, by+pad+44, (w-2*pad)*intensity, 10);
+    }
+
+    function getVar(name){
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+    function hexWithAlpha(hex, alpha){
+      // acepta #rrggbb
+      const c = hex.replace('#','');
+      const r = parseInt(c.substring(0,2),16), g=parseInt(c.substring(2,4),16), b=parseInt(c.substring(4,6),16);
+      return `rgba(${r},${g},${b},${alpha})`;
+    }
+
+    // Interacciones
+    slider.addEventListener('input', ()=>{
+      const t = slider.value/1000; drawBig(t);
+    });
+
+    // exportar PNG del gráfico grande
+    document.getElementById('btnPNG').addEventListener('click', ()=>{
+      const a=document.createElement('a');
+      a.download='super_ciclo_tecnologico.png';
+      a.href=canvasBig.toDataURL('image/png');
+      a.click();
+    });
+    document.getElementById('btnPrint').addEventListener('click', ()=> window.print());
+
+    // inicializar
+    drawSmall(); drawBig(slider.value/1000);
+  </script>
+</body>
+</html>
